@@ -83,6 +83,8 @@ python -m ruff format --check pyproject.toml scripts src tests
 python -m pytest
 ```
 
+Run `pre-commit install` once to apply the same Ruff checks to every commit.
+
 `python -m pytest` deselects tests marked `slow` (`addopts = ["-m", "not slow"]`
 in `pyproject.toml`). These solver-backed tests start a BEAT Engine Julia
 worker, so they need Julia on `PATH` (or `BLAB_JULIA_EXE`) and an
