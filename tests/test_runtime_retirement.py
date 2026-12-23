@@ -1,15 +1,14 @@
 """Guard the physical-only application runtime and legacy settings migration."""
 
-import os
 import subprocess
 import sys
 import tomllib
-from pathlib import Path
 
 import pytest
 
 from blab.startup_checks import DEPENDENCY_NAMES
 from blab.ui.settings import GuiPreferences, load_gui_preferences, save_gui_preferences
+from repo_paths import REPO_ROOT, source_subprocess_env
 
 
 @pytest.mark.parametrize(
@@ -53,8 +52,7 @@ def test_existing_beat_selection_is_preserved(backend):
 
 
 def test_headless_imports_do_not_require_legacy_runtime_or_qt():
-    root = Path(__file__).resolve().parents[1]
-    env = dict(os.environ, PYTHONPATH=str(root / "src"))
+    env = source_subprocess_env()
     result = subprocess.run(
         [
             sys.executable,
@@ -89,7 +87,7 @@ import blab.server
         timeout=30,
     )
     assert result.returncode == 0, result.stderr
-    dependencies = tomllib.loads((root / "pyproject.toml").read_text())["project"]["dependencies"]
+    dependencies = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())["project"]["dependencies"]
     assert not {"bempp-cl", "pyopencl"}.intersection(dependencies)
     assert not {"bempp-cl", "pyopencl"}.intersection(DEPENDENCY_NAMES)
 

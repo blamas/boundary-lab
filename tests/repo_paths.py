@@ -20,6 +20,7 @@ keeps it at one anchor.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 #: Repository root. This module is ``tests/repo_paths.py``, so the root is one
@@ -44,3 +45,9 @@ def source_text(*relative_parts: str) -> str:
     if not path.is_file():
         raise FileNotFoundError(f"expected source file not found: {path}")
     return path.read_text(encoding="utf-8")
+
+
+def source_subprocess_env() -> dict[str, str]:
+    """Child Python environment that imports ``blab`` from this checkout and keeps ``PYTHONPATH``."""
+    paths = (str(REPO_ROOT / "src"), os.environ.get("PYTHONPATH"))
+    return dict(os.environ, PYTHONPATH=os.pathsep.join(path for path in paths if path))
