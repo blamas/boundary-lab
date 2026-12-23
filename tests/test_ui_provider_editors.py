@@ -1,3 +1,4 @@
+import sys
 from dataclasses import replace
 from pathlib import Path
 from time import monotonic, sleep
@@ -218,7 +219,8 @@ def test_plugin_manager_can_disable_last_external_plugin_and_cancel_preserves_ca
     from blab.ui.provider_preferences import ProviderPackagesDialog
 
     dialog = ProviderPackagesDialog(("example.box",))
-    assert dialog.table.item(0, 3).text() == "Built-in"
+    # macOS shows the external Ath setup state; the isolated test settings have none.
+    assert dialog.table.item(0, 3).text() == ("Setup required" if sys.platform == "darwin" else "Built-in")
     assert not dialog.table.cellWidget(0, 0).isEnabled()
     dialog.table.cellWidget(1, 0).setChecked(False)
     assert dialog.buttons.button(QDialogButtonBox.StandardButton.Ok).isEnabled()
