@@ -13,7 +13,9 @@ docker build --target cuda -t boundarylabserver:local-cuda .
 
 The first build downloads and prepares Python and Julia dependencies and can
 take several minutes. The CUDA image includes CPU support. GPU access is needed
-when running CUDA solves, but not when building the image.
+when running CUDA solves, but not when building the image. The image builds on
+x86-64 only: PyPI has no Linux arm64 gmsh wheel, so on Apple Silicon or other
+arm64 hosts add `--platform linux/amd64`.
 
 ## Private LAN
 
