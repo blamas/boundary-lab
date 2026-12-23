@@ -78,7 +78,7 @@ Use Python 3.11+ in a virtual environment:
 
 ```sh
 python -m pip install -e ".[gui,dev]"
-python -m ruff check src tests
+python -m ruff check .
 python -m ruff format --check pyproject.toml scripts src tests
 python -m pytest
 ```
