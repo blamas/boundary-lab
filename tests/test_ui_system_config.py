@@ -899,16 +899,21 @@ def test_component_editor_applies_automatic_axis_to_a_two_sided_transducer(monke
     assert editor.rear_chamber_check.isChecked()
     assert editor.rear_chamber_volume_spin.isEnabled()
     assert editor.rear_chamber_volume_spin.value() == pytest.approx(12.5)
-    debounce_spy = QSignalSpy(editor._projected_area_update_timer.timeout)
+    debounce_timer = editor._projected_area_update_timer
+    debounce_spy = QSignalSpy(debounce_timer.timeout)
+    assert debounce_timer.interval() == 500
+    # Too long to fire by itself on a slow runner, and precise so that a restart is visible.
+    debounce_timer.setTimerType(Qt.TimerType.PreciseTimer)
+    debounce_timer.setInterval(60_000)
     editor.boundary_weight_spins[0].setValue(-0.1)
-    QTest.qWait(300)
-    assert debounce_spy.count() == 0
+    QTest.qWait(100)
+    remaining_before_second_change = debounce_timer.remainingTime()
     editor.boundary_weight_spins[0].setValue(-0.2)
-    QTest.qWait(300)
+    assert debounce_timer.remainingTime() > remaining_before_second_change
     assert debounce_spy.count() == 0
-    QTest.qWait(250)
+    debounce_timer.setInterval(0)
+    assert debounce_spy.wait(5000)
     assert debounce_spy.count() == 1
-    assert editor._projected_area_update_timer.interval() == 500
     editor.boundary_weight_spins[0].setValue(0.0)
     editor._update_projected_area_readout()
     editor.rear_chamber_check.setChecked(False)
