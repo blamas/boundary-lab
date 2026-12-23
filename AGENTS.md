@@ -16,7 +16,14 @@ Validate before launching a potentially expensive solve, keep mesh paths relativ
 to the project, and do not commit generated `runs/` artifacts.
 
 Keep reusable solve preparation free of Qt; the GUI and CLI should call the same
-core contracts. Preserve complex per-excitation results and record enough
-provenance to reproduce a run. Use Python 3.11+, run focused tests with
-`python -m pytest <test-file>`, and run `python -m ruff check src tests` for
-changed Python code.
+core contracts. Preserve complex per-excitation results, following the
+[phasor convention](docs/advanced/Phasor%20Convention.md), and record enough
+provenance to reproduce a run. Use Python 3.11+ and run focused tests with
+`python -m pytest <test-file>`. Without a working Qt stack, set
+`BLAB_SKIP_GUI_TESTS=1` to leave the GUI test modules out of collection. Before
+pushing, run the same Ruff checks as CI:
+
+```sh
+python -m ruff check .
+python -m ruff format --check pyproject.toml scripts src tests
+```
