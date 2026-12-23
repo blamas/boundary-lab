@@ -4,10 +4,11 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
 from beat_engine.worker import WorkerPool, WorkerProcess
+
+from repo_paths import source_subprocess_env
 
 
 @pytest.fixture
@@ -133,10 +134,9 @@ import blab.headless
 import blab.solvers.coupled_backend
 import blab.solvers.coupled_field
 """
-    root = Path(__file__).resolve().parents[1]
     process = subprocess.run(
         [sys.executable, "-c", code],
-        env=dict(os.environ, PYTHONPATH=str(root / "src")),
+        env=source_subprocess_env(),
         capture_output=True,
         text=True,
         timeout=30,

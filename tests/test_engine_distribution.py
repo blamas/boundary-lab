@@ -1,9 +1,9 @@
 """The released engine owns runtime paths and contracts."""
 
-import os
 import subprocess
 import sys
-from pathlib import Path
+
+from repo_paths import source_subprocess_env
 
 
 def run_import(code):
@@ -12,7 +12,7 @@ def run_import(code):
         capture_output=True,
         text=True,
         timeout=30,
-        env=dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1] / "src")),
+        env=source_subprocess_env(),
     )
 
 
